@@ -11,13 +11,19 @@ module.exports = {
         "Atomics": "readonly",
         "SharedArrayBuffer": "readonly"
     },
-    "parser": "babel-eslint",
+    "parser": "@babel/eslint-parser",
     "parserOptions": {
         "ecmaFeatures": {
             "jsx": true
         },
         "ecmaVersion": 2018,
-        "sourceType": "module"
+        "sourceType": "module",
+        "requireConfigFile": false,
+        "babelOptions": {
+            "babelrc": false,
+            "configFile": false,
+            "presets": ["@babel/preset-react"]
+        }
     },
     "rules": {
       "semi": ["error", "never"],
@@ -35,8 +41,10 @@ module.exports = {
             ["containers", "./src/containers"],
             ["data", "./src/data"],
             ["common", "./src/common"],
-            ["store", "./src/store"]
+            ["store", "./src/store"],
+            ["resource", "./src/resource"]
           ],
+          extensions: [".js", ".jsx", ".scss", ".ttf"]
         }
       }
     }
